@@ -1,11 +1,32 @@
-# 2027 – Android-Projekt
+# 2027 · Dein Jahr
 
-Offline-first Android-App für Jahresplanung, Tagesziele, Checklisten, Sparfortschritt und tägliche Zitate. Daten werden lokal im WebView gespeichert (localStorage); es gibt keine Anmeldung und keine Netzwerkabhängigkeit.
+Eine gemeinsame Produktbasis für die Android-App und die Web-App.
 
-## APK bauen
-1. Android Studio installieren und dieses Projekt (`2027-android`) öffnen.
-2. Gradle-Synchronisierung zulassen (Android Gradle Plugin 8.7.3, Kotlin 2.0.21; JDK 17 oder neuer).
-3. `Build > Build Bundle(s) / APK(s) > Build APK(s)` auswählen.
-4. Die APK liegt danach unter `app/build/outputs/apk/debug/app-debug.apk`.
+## Aktueller Stand
+- Dark UI mit responsivem Layout und dezenten Animationen
+- Übersicht mit Tagesziel, Jahresfortschritt und Streak
+- Jahresplan mit 12 Monatszielen und abh akbaren Aufgaben
+- Sparziel, Einzahlungen und Finanz-Check
+- Eigene Aufgaben
+- JSON-Backup zum Exportieren und Importieren
+- Web-App als installierbare PWA mit Offline-Shell
+- Android-App lädt dieselbe Oberfläche aus den App-Assets
 
-Dieses Paket enthält den vollständigen Quellcode, aber keine fertig kompilierte APK. In der aktuellen Build-Umgebung ist kein Android SDK/Gradle installiert.
+## Website veröffentlichen
+Der Workflow `.github/workflows/deploy-pages.yml` veröffentlicht den Inhalt aus `website/` auf GitHub Pages. Im Repository unter **Settings → Pages** als Build source **GitHub Actions** auswählen. Danach erscheint die Website-URL in der Pages-Ansicht und im Workflow-Lauf.
+
+## Android APK
+Der Workflow `.github/workflows/build-apk.yml` baut bei jedem Push auf `main` eine Debug-APK. Das Artefakt heißt `2027-debug-apk`.
+
+## Cloud-Synchronisierung: noch einzurichten
+Die aktuelle Version speichert lokal im Browser bzw. auf dem Gerät. Eine echte Synchronisierung zwischen Android und Website benötigt ein Firebase-Projekt:
+1. Firebase-Projekt anlegen und eine Web-App registrieren.
+2. Google als Anmeldemethode in Firebase Authentication aktivieren.
+3. Cloud Firestore aktivieren.
+4. Die Firebase-Webkonfiguration in die App integrieren.
+5. Firestore-Sicherheitsregeln so setzen, dass jeder Nutzer ausschließlich sein eigenes Benutzer-Dokument lesen und schreiben kann.
+
+Keine Service-Account-Schlüssel oder privaten OAuth-Secrets in dieses öffentliche Repository committen. Die Firebase-Clientkonfiguration ist für öffentliche Client-Apps vorgesehen; die Sicherheit muss über Authentifizierung und Firestore-Regeln erfolgen.
+
+## Daten
+Bis Firebase eingerichtet ist, bleiben Daten lokal. Regelmäßig ein JSON-Backup exportieren, wenn wichtige Einträge vorhanden sind.
