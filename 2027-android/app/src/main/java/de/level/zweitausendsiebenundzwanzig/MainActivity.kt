@@ -12,9 +12,11 @@ class MainActivity : Activity() {
     @Suppress("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = android.graphics.Color.rgb(13, 16, 15)
-        window.navigationBarColor = android.graphics.Color.rgb(13, 16, 15)
-        window.decorView.systemUiVisibility = 0
+        val surfaceColor = android.graphics.Color.rgb(245, 247, 242)
+        window.statusBarColor = surfaceColor
+        window.navigationBarColor = surfaceColor
+        window.decorView.systemUiVisibility =
+            View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         val web = WebView(this)
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
